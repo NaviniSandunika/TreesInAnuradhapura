@@ -1,17 +1,12 @@
 /*
- * Styles for the generated chapter pages (contents/assets/site.css).
- * Replaces css/common.css and css/thesisChapter.css, which the legacy
- * index, tree list and bibliography pages still use.
+ * Styles for every page (contents/assets/site.css), built from src/ by
+ * scripts/build.mjs.
  */
 
 :root {
   --color-page: #004d00;
   --color-section: #001a00;
   --color-text: floralwhite;
-}
-
-html {
-  scroll-snap-type: y proximity;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -50,23 +45,6 @@ footer {
   top: 0.5rem;
 }
 
-/* Each section fills the viewport and snaps into place when scrolled. */
-.chapter-sections .section {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  justify-content: safe center;
-  min-height: 100vh;
-  padding: 40px 0;
-  background-color: var(--color-section);
-  scroll-snap-align: start;
-}
-
-.chapter-sections .section > * {
-  box-sizing: border-box;
-  width: 100%;
-}
-
 /* Body text */
 .intro p,
 article {
@@ -91,16 +69,6 @@ article {
 
 .binomial-name {
   font-style: italic;
-}
-
-.home-background {
-  background-size: cover;
-}
-
-.pagination > li > a,
-.pagination > li > span {
-  font-size: 8pt;
-  padding: 6px;
 }
 
 /* Chapter menus are native <details> disclosures: no JavaScript needed to open them. */
@@ -172,9 +140,8 @@ article {
 }
 
 /*
- * Reading mode (pages.json "reading": true): the chapter flows as one
- * article. No full-screen sections or snapping, a readable line length,
- * and footnotes collected at the end of the chapter.
+ * Chapters read as one flowing article: a readable line length, and
+ * footnotes collected at the end of the chapter.
  */
 .reading-progress {
   position: fixed;
@@ -204,11 +171,6 @@ article {
 }
 
 .chapter-sections.reading .section {
-  display: block;
-  min-height: 0;
-  padding: 0;
-  background-color: transparent;
-  scroll-snap-align: none;
   scroll-margin-top: 90px;
 }
 
@@ -453,6 +415,19 @@ article {
   margin-bottom: 12px;
 }
 
+.home-book-details {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: 4px 12px;
+  margin: 0 0 12px;
+  text-align: left;
+}
+
+.home-book-details dd {
+  margin: 0;
+}
+
 .home-start .btn {
   margin: 4px;
 }
@@ -465,5 +440,30 @@ article {
 
   .bibliography {
     padding: 12px 16px;
+  }
+}
+
+/*
+ * Navigation stays reachable while reading a long page: on wide screens the
+ * sidebar stays in view; on small screens the top bar hides while scrolling
+ * down and comes back on any scroll up (site.js sets .nav-hidden).
+ */
+@media only screen and (width > 1026px) {
+  .site-sidebar {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding-bottom: 16px;
+  }
+}
+
+@media only screen and (width <= 1026px) {
+  .navbar-fixed-top {
+    transition: transform 0.2s ease-out;
+  }
+
+  .nav-hidden .navbar-fixed-top {
+    transform: translateY(-100%);
   }
 }

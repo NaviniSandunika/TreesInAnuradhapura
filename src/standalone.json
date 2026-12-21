@@ -4,7 +4,10 @@
     "description": "අනුරාධපුර යුගයේ මානව සමාජය සමඟ සම්බන්ධ වූ ශාක, වැල්, මල්, කෘෂිකාර්මික ශාක සහ උද්‍යාන පිළිබඳ නිබන්ධනයක සාරාංශය. Trees in the Anuradhapura Kingdom.",
     "keywords": "Anuradhapura,අනුරාධපුර,trees,Wansakatha,shaka,wimarshanaya,ශාක,gas,research,Anuradhapura Kingdom,Sri Lanka",
     "author": "Navini Sandunika, I. K. Nawini Sandunika Buddhadasa",
-    "headExtra": ["<meta name=\"wot-verification\" content=\"f53b60cbdfafbfe58e58\">"]
+    "headExtra": [
+      "<meta name=\"wot-verification\" content=\"f53b60cbdfafbfe58e58\">",
+      "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Book\",\"name\":\"වංසකථා ඇසුරින් හෙළිවන සමාජය සමඟ සම්බන්ධ වූ ශාක වර්ග පිළිබඳ විමර්ශනයක්: අනුරාධපුර යුගය ඇසුරින්\",\"author\":{\"@type\":\"Person\",\"name\":\"I. K. Navini Sandunika Budhdhadasa\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"S. Godage & Brothers\"},\"datePublished\":\"2017\",\"isbn\":\"9789553077233\",\"numberOfPages\":151,\"inLanguage\":\"si\"}</script>"
+    ]
   },
   "treeList": {
     "title": "අනුරාධපුර යුගය : සියලුම ශාක",

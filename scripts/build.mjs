@@ -56,7 +56,7 @@ export function sectionIds(body, name) {
 }
 
 /**
- * Reading mode: moves each section's footnote list to one list at the end of
+ * Moves each section's footnote list to one list at the end of
  * the chapter and links every citation in the text to its note and back.
  *
  * Numbered notes (<sup>12</sup>) are matched by number; "*" notes, which
@@ -160,21 +160,6 @@ const scriptTags = (paths = []) =>
   paths.map((src) => `\n    <script src="${src}"></script>`).join('');
 const headLines = (lines = []) => lines.map((line) => `\n    ${line}`).join('');
 
-function pageMenu(ids) {
-  const items = ids
-    .map((id, i) => `    <li data-menuanchor="${id}"><a href="#${id}">${i + 1}</a></li>`)
-    .join('\n');
-  return [
-    '<nav class="chapter-pager" aria-label="Sections">',
-    '  <ul class="pagination" id="chapter-menu">',
-    '    <li><a href="#section1" data-step="-1" aria-label="Previous section"><span aria-hidden="true">&laquo;</span></a></li>',
-    items,
-    `    <li><a href="#section${ids.length}" data-step="1" aria-label="Next section"><span aria-hidden="true">&raquo;</span></a></li>`,
-    '  </ul>',
-    '</nav>',
-  ].join('\n');
-}
-
 async function main() {
   const [layout, navPartial, sidebarPartial, css, js, pagesJson, uiJson, standaloneJson] =
     await Promise.all([
@@ -217,7 +202,6 @@ async function main() {
         ui.chapters,
         'btn btn-warning btn-lg active btn-block',
       ),
-      pageMenu: '',
       progress: '',
     };
   };
@@ -236,33 +220,25 @@ async function main() {
     const meta = pages[name];
     const source = (await read(`pages/${name}.html`)).replace(/\n+$/, '\n');
     const ids = sectionIds(source, name);
-    const reading = meta.reading ? readingMode(source, name) : null;
-    const body = reading ? reading.body : source;
+    const { body, notes } = readingMode(source, name);
 
     const vars = {
       ...common(name, meta),
       ogType: 'article',
-      pageMenu: reading ? '' : `\n          ${pageMenu(ids)}`,
-      progress: reading
-        ? '\n    <div class="reading-progress" aria-hidden="true"><span class="reading-progress-bar"></span></div>'
-        : '',
+      progress:
+        '\n    <div class="reading-progress" aria-hidden="true"><span class="reading-progress-bar"></span></div>',
       content: [
-        `          <div class="${reading ? 'chapter-sections reading' : 'chapter-sections'}">`,
+        '          <div class="chapter-sections reading">',
         body.replace(/\n$/, ''),
-        `          </div>${
-          reading
-            ? '\n' +
-              [
-                notesList(reading.notes, ui.notes, ui.backToText),
-                chapterNav(names, pages, name, ui),
-              ].join('\n')
-            : ''
-        }`,
-      ].join('\n'),
+        '          </div>',
+        notesList(notes, ui.notes, ui.backToText),
+        chapterNav(names, pages, name, ui),
+      ]
+        .filter(Boolean)
+        .join('\n'),
     };
     await render(name, vars);
-    const extra = reading ? `, reading mode, ${reading.notes.length} notes` : '';
-    console.log(`built contents/${name}.html (${ids.length} sections${extra})`);
+    console.log(`built contents/${name}.html (${ids.length} sections, ${notes.length} notes)`);
   }
 
   for (const [name, meta] of Object.entries(standalone)) {

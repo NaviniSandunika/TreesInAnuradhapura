@@ -28,3 +28,25 @@ jobs:
 
       - name: Committed chapter pages match the sources
         run: npm run check:build
+
+  # GitHub Pages serves the gh-pages branch. After checks pass on master,
+  # move gh-pages to the same commit. Only on the main repo, not on forks.
+  deploy:
+    needs: check
+    if: >-
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/master' &&
+      github.repository == 'NaviniSandunika/TreesInAnuradhapura'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: deploy-gh-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push master to gh-pages
+        run: git push origin HEAD:refs/heads/gh-pages

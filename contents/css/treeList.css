@@ -24,3 +24,23 @@
 .elastislide-wrapper {
     background-color: #004D00;
 }
+
+/* On narrow screens the image and details stack, so their content can be
+   taller than the expander. Let the panel scroll instead of clipping it. */
+@media (max-width: 767px) {
+    .og-expander-inner {
+        height: 100%;
+        overflow-y: auto;
+        box-sizing: border-box;
+    }
+
+    .og-fullimg,
+    .og-details {
+        height: auto;
+        overflow: visible;
+    }
+
+    .og-fullimg img {
+        max-height: 50vh;
+    }
+}

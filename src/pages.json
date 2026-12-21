@@ -15,7 +15,8 @@
     "author": "Navini Sandunika",
     "sections": 31,
     "bootstrapTheme": false,
-    "label": "ශාක වර්ග"
+    "label": "ශාක වර්ග",
+    "reading": true
   },
   "Creepers": {
     "title": "අනුරාධපුර යුගය : වැල් වර්ග",

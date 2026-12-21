@@ -19,7 +19,7 @@
     <script type="module" src="assets/site.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#content">{{ui.skip}}</a>
+    <a class="skip-link" href="#content">{{ui.skip}}</a>{{progress}}
     <div id="fb-root"></div>
     <script>
       (function (d, s, id) {
@@ -36,14 +36,13 @@
     <div class="container-fluid">
       {{nav}}
       <div class="row">
-        <div class="col-lg-2 col-sm-1 col-xs-1">
-          {{pageMenu}}
+        <div class="col-lg-2 col-sm-1 col-xs-1">{{pageMenu}}
           {{sidebar}}
         </div>
         <main id="content" class="col-lg-9 col-sm-12 col-xs-12">
-          <div class="chapter-sections">
+          <div class="{{sectionsClass}}">
 {{sections}}
-          </div>
+          </div>{{chapterEnd}}
         </main>
       </div>
     </div>

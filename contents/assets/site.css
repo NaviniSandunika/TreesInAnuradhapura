@@ -7,6 +7,10 @@
   --color-page: #004d00;
   --color-section: #001a00;
   --color-text: floralwhite;
+
+  /* Chapter text size and column width; see the reading mode section. */
+  --reading-size: clamp(17px, 14px + 0.3vw, 20px);
+  --reading-width: calc(var(--reading-size) * 39 + 48px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -140,8 +144,10 @@ article {
 }
 
 /*
- * Chapters read as one flowing article: a readable line length, and
- * footnotes collected at the end of the chapter.
+ * Chapters read as one flowing article, with footnotes collected at the end.
+ * The text size grows a little with the screen, and the column is about 39
+ * text widths wide at any size, so lines stay a comfortable length from
+ * phones to large monitors.
  */
 .reading-progress {
   position: fixed;
@@ -162,11 +168,11 @@ article {
 }
 
 .chapter-sections.reading {
-  max-width: 704px;
+  max-width: var(--reading-width);
   margin: 0 auto;
   padding: 48px 24px 16px;
   background-color: var(--color-section);
-  font-size: 18px;
+  font-size: var(--reading-size);
   line-height: 1.9;
 }
 
@@ -210,7 +216,7 @@ article {
 
 .chapter-notes,
 .chapter-nav {
-  max-width: 704px;
+  max-width: var(--reading-width);
   margin: 0 auto;
   padding: 16px 24px 32px;
   background-color: var(--color-section);
@@ -218,7 +224,7 @@ article {
 
 .chapter-notes {
   border-top: 1px solid rgb(255 255 255 / 20%);
-  font-size: 15px;
+  font-size: calc(var(--reading-size) * 0.83);
   line-height: 1.7;
 }
 
@@ -250,6 +256,32 @@ article {
 .fn-back {
   display: inline-block;
   min-width: 2.2em;
+  color: #9fdf9f;
+  font-weight: bold;
+}
+
+/* Footnote preview popup (see site.js). */
+.fn-popup {
+  position: fixed;
+  z-index: 1300;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 16px));
+  padding: 10px 14px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 6px;
+  background-color: var(--color-page);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 45%);
+  color: var(--color-text);
+  font-size: calc(var(--reading-size) * 0.83);
+  line-height: 1.6;
+}
+
+.fn-popup[hidden] {
+  display: none;
+}
+
+.fn-popup-label {
+  margin-right: 0.3em;
   color: #9fdf9f;
   font-weight: bold;
 }
@@ -289,7 +321,6 @@ article {
 @media only screen and (width <= 1026px) {
   .chapter-sections.reading {
     margin-top: 90px;
-    font-size: 17px;
   }
 }
 

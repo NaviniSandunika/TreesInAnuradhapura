@@ -24,7 +24,9 @@ const OUT = join(ROOT, 'contents');
 const THEME_LINK =
   '<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">';
 
-const read = (relPath) => readFile(join(SRC, relPath), 'utf8');
+// Normalise line endings, so a Windows checkout (core.autocrlf) builds the
+// same output as CI.
+const read = async (relPath) => (await readFile(join(SRC, relPath), 'utf8')).replace(/\r\n/g, '\n');
 
 /**
  * Replaces {{ key }} and {{ key.sub }} tokens. An unknown token is an error,
@@ -49,6 +51,87 @@ export function sectionIds(body, name) {
     if (id !== `section${i + 1}`) throw new Error(`${name}: expected section${i + 1}, found ${id}`);
   });
   return ids;
+}
+
+/**
+ * Reading mode: moves each section's footnote list to one list at the end of
+ * the chapter and links every citation in the text to its note and back.
+ *
+ * Numbered notes (<sup>12</sup>) are matched by number; "*" notes, which
+ * explain a term, are matched by order. Every citation must have exactly one
+ * note and every note a citation, or the build fails.
+ */
+export function readingMode(body, name) {
+  const notes = [];
+  let starNotes = 0;
+  let text = body.replace(
+    /(?:[ \t]*<hr>\s*)?<article class="referenceFooter">([\s\S]*?)<\/article>\n?/g,
+    (_, list) => {
+      for (const [, item] of list.matchAll(/<li>([\s\S]*?)<\/li>/g)) {
+        const note = item.trim();
+        if (note === '') continue;
+        const m = note.match(/^<sup>\s*(\d+|\*)\s*<\/sup>(?:&nbsp;|\s)*([\s\S]*)$/);
+        if (!m) throw new Error(`${name}: footnote without a <sup> marker: ${note.slice(0, 60)}`);
+        const key = m[1] === '*' ? `s${++starNotes}` : m[1];
+        notes.push({ key, label: m[1], html: m[2].trim() });
+      }
+      return '';
+    },
+  );
+
+  const keys = new Set(notes.map((n) => n.key));
+  if (keys.size !== notes.length) throw new Error(`${name}: duplicate footnote numbers`);
+
+  const cited = new Set();
+  let starRefs = 0;
+  text = text.replace(/<sup>\s*(\d+|\*)\s*<\/sup>/g, (_, label) => {
+    const key = label === '*' ? `s${++starRefs}` : label;
+    if (!keys.has(key)) throw new Error(`${name}: citation ${label} has no footnote`);
+    if (cited.has(key)) throw new Error(`${name}: footnote ${label} is cited twice`);
+    cited.add(key);
+    return `<sup id="fnref-${key}"><a class="fnref" href="#fn-${key}">${label}</a></sup>`;
+  });
+  const uncited = notes.filter((n) => !cited.has(n.key)).map((n) => n.label);
+  if (uncited.length) throw new Error(`${name}: footnotes never cited: ${uncited.join(', ')}`);
+
+  // Some sources have a stray full stop after a closing </article>.
+  text = text.replace(/<\/article>\.(?=\s)/g, '</article>');
+
+  return { body: text, notes };
+}
+
+function notesList(notes, heading, backLabel) {
+  if (notes.length === 0) return '';
+  const items = notes
+    .map(
+      (n) =>
+        `      <li id="fn-${n.key}"><a class="fn-back" href="#fnref-${n.key}" aria-label="${backLabel} ${n.label}">${n.label}</a> ${n.html}</li>`,
+    )
+    .join('\n');
+  return [
+    '<section class="chapter-notes" aria-labelledby="notes-heading">',
+    `  <h2 id="notes-heading">${heading}</h2>`,
+    '  <ul>',
+    items,
+    '  </ul>',
+    '</section>',
+  ].join('\n');
+}
+
+function chapterNav(names, pages, current, ui) {
+  const i = names.indexOf(current);
+  const link = (name, rel, label) =>
+    name
+      ? `  <a class="chapter-nav-link chapter-nav-${rel}" href="${name}.html" rel="${rel}"><span class="chapter-nav-label">${label}</span> ${pages[name].label}</a>`
+      : '';
+  return [
+    `<nav class="chapter-nav" aria-label="${ui.chapters}">`,
+    link(names[i - 1], 'prev', ui.previousChapter),
+    link(names[i + 1], 'next', ui.nextChapter),
+    '</nav>',
+  ]
+    .filter(Boolean)
+    .join('\n');
 }
 
 function chapterMenu(names, pages, current, chaptersLabel, buttonClass) {
@@ -103,8 +186,10 @@ async function main() {
 
   for (const name of names) {
     const meta = pages[name];
-    const body = (await read(`pages/${name}.html`)).replace(/\n+$/, '\n');
-    const ids = sectionIds(body, name);
+    const source = (await read(`pages/${name}.html`)).replace(/\n+$/, '\n');
+    const ids = sectionIds(source, name);
+    const reading = meta.reading ? readingMode(source, name) : null;
+    const body = reading ? reading.body : source;
 
     const vars = {
       ui,
@@ -121,7 +206,17 @@ async function main() {
         ui.chapters,
         'btn btn-warning btn-lg active btn-block',
       ),
-      pageMenu: pageMenu(ids),
+      pageMenu: reading ? '' : `\n          ${pageMenu(ids)}`,
+      sectionsClass: reading ? 'chapter-sections reading' : 'chapter-sections',
+      progress: reading
+        ? '\n    <div class="reading-progress" aria-hidden="true"><span class="reading-progress-bar"></span></div>'
+        : '',
+      chapterEnd: reading
+        ? [
+            notesList(reading.notes, ui.notes, ui.backToText),
+            chapterNav(names, pages, name, ui),
+          ].join('\n')
+        : '',
       sections: body,
     };
     vars.nav = fill(navPartial, vars, 'partials/nav.html');
@@ -129,7 +224,8 @@ async function main() {
 
     const html = fill(layout, vars, `layouts/chapter.html (${name})`);
     await writeFile(join(OUT, `${name}.html`), html);
-    console.log(`built contents/${name}.html (${ids.length} sections)`);
+    const extra = reading ? `, reading mode, ${reading.notes.length} notes` : '';
+    console.log(`built contents/${name}.html (${ids.length} sections${extra})`);
   }
 }
 

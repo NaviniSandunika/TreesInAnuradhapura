@@ -170,3 +170,181 @@ article {
     display: none;
   }
 }
+
+/*
+ * Reading mode (pages.json "reading": true): the chapter flows as one
+ * article. No full-screen sections or snapping, a readable line length,
+ * and footnotes collected at the end of the chapter.
+ */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1200;
+  height: 3px;
+  pointer-events: none;
+}
+
+.reading-progress-bar {
+  display: block;
+  height: 100%;
+  background-color: #f0ad4e;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.chapter-sections.reading {
+  max-width: 704px;
+  margin: 0 auto;
+  padding: 48px 24px 16px;
+  background-color: var(--color-section);
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+.chapter-sections.reading .section {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  background-color: transparent;
+  scroll-snap-align: none;
+  scroll-margin-top: 90px;
+}
+
+.chapter-sections.reading .intro p,
+.chapter-sections.reading article {
+  margin: 0 0 1.2em;
+  padding: 0;
+  text-indent: 2em;
+}
+
+.chapter-sections.reading .text-center,
+.chapter-sections.reading .text-center * {
+  text-indent: 0;
+}
+
+.chapter-sections.reading h1 {
+  margin-top: 0;
+  font-size: 1.6em;
+}
+
+.chapter-sections.reading h2 {
+  margin-bottom: 32px;
+  font-size: 1.25em;
+  line-height: 1.6;
+}
+
+/* Some sources leave <br> between paragraphs; spacing comes from margins. */
+.chapter-sections.reading .intro > br {
+  display: none;
+}
+
+.fnref {
+  padding: 0 0.15em;
+  color: #9fdf9f;
+  font-weight: bold;
+}
+
+.chapter-notes,
+.chapter-nav {
+  max-width: 704px;
+  margin: 0 auto;
+  padding: 16px 24px 32px;
+  background-color: var(--color-section);
+}
+
+.chapter-notes {
+  border-top: 1px solid rgb(255 255 255 / 20%);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+#notes-heading {
+  font-size: 20px;
+}
+
+.chapter-notes ul {
+  padding: 0;
+  list-style: none;
+}
+
+.chapter-notes li {
+  margin: 0 0 0.5em;
+  padding: 0.15em 0.4em;
+  scroll-margin-top: 90px;
+}
+
+[id^='fnref-'] {
+  scroll-margin-top: 90px;
+}
+
+.chapter-notes li:target,
+[id^='fnref-']:target {
+  background-color: rgb(255 255 255 / 12%);
+  border-radius: 3px;
+}
+
+.fn-back {
+  display: inline-block;
+  min-width: 2.2em;
+  color: #9fdf9f;
+  font-weight: bold;
+}
+
+.chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  padding-bottom: 48px;
+}
+
+.chapter-nav-link {
+  flex: 1 1 224px;
+  padding: 12px 16px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 4px;
+  color: var(--color-text);
+}
+
+.chapter-nav-link:hover,
+.chapter-nav-link:focus {
+  background-color: var(--color-page);
+  text-decoration: none;
+}
+
+.chapter-nav-label {
+  display: block;
+  font-size: 0.8em;
+  opacity: 0.75;
+}
+
+.chapter-nav-next {
+  text-align: right;
+}
+
+@media only screen and (width <= 1026px) {
+  .chapter-sections.reading {
+    margin-top: 90px;
+    font-size: 17px;
+  }
+}
+
+@media only screen and (width <= 600px) {
+  .chapter-sections.reading {
+    padding: 32px 16px 16px;
+  }
+
+  .chapter-sections.reading .intro p,
+  .chapter-sections.reading article {
+    text-align: left;
+    text-indent: 0;
+  }
+
+  .chapter-notes,
+  .chapter-nav {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}

@@ -57,6 +57,30 @@ if ('IntersectionObserver' in window && sections.length > 0) {
 setActive(location.hash ? location.hash.slice(1) : sections[0]?.id);
 window.addEventListener('hashchange', () => setActive(location.hash.slice(1)));
 
+/* Reading mode: a thin bar at the top shows how far through the chapter you are. */
+const progressBar = document.querySelector('.reading-progress-bar');
+const chapter = document.querySelector('.chapter-sections.reading');
+
+if (progressBar && chapter) {
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const top = chapter.getBoundingClientRect().top + window.scrollY;
+    const length = chapter.offsetHeight - window.innerHeight;
+    const done = length > 0 ? (window.scrollY - top) / length : 1;
+    progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, done))})`;
+  };
+  const queue = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(update);
+    }
+  };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
+}
+
 document.addEventListener('click', (event) => {
   for (const details of document.querySelectorAll('details.chapter-menu[open]')) {
     if (!details.contains(event.target)) details.open = false;

@@ -10,7 +10,7 @@
 
   /* Chapter text size and column width; see the reading mode section. */
   --reading-size: clamp(17px, 14px + 0.3vw, 20px);
-  --reading-width: calc(var(--reading-size) * 39 + 48px);
+  --reading-width: calc(var(--reading-size) * 46 + 48px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -145,9 +145,9 @@ article {
 
 /*
  * Chapters read as one flowing article, with footnotes collected at the end.
- * The text size grows a little with the screen, and the column is about 39
- * text widths wide at any size, so lines stay a comfortable length from
- * phones to large monitors.
+ * The text size grows a little with the screen, and the column is about 46
+ * text widths wide at any size, so it uses wide screens without lines getting
+ * too long to follow.
  */
 .reading-progress {
   position: fixed;
@@ -174,6 +174,7 @@ article {
   background-color: var(--color-section);
   font-size: var(--reading-size);
   line-height: 1.9;
+  overflow-wrap: break-word;
 }
 
 .chapter-sections.reading .section {
@@ -480,13 +481,57 @@ article {
  * down and comes back on any scroll up (site.js sets .nav-hidden).
  */
 @media only screen and (width > 1026px) {
-  .site-sidebar {
+  /*
+   * Sidebar at a fixed width and the page in all the rest, at every width
+   * where the sidebar shows (Bootstrap's columns left gaps and, below 1200px,
+   * pushed the page under a sliver of a sidebar).
+   */
+  .site-layout {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .site-layout::before,
+  .site-layout::after {
+    display: none;
+  }
+
+  .site-layout > .site-sidebar {
     position: sticky;
     top: 0;
+    flex: 0 0 clamp(190px, 15vw, 260px);
+    width: auto;
     max-height: 100vh;
-    overflow-y: auto;
+    overflow: hidden auto;
     padding-bottom: 16px;
+    float: none;
   }
+
+  .site-layout > main {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    float: none;
+  }
+
+  /* Long labels wrap inside their button instead of running out of it. */
+  .site-sidebar .btn {
+    white-space: normal;
+  }
+}
+
+/* The top bar's buttons wrap onto as many centred rows as they need. */
+.chapter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+}
+
+.chapter-toolbar .chapter-menu > ul {
+  right: auto;
+  min-width: 200px;
 }
 
 @media only screen and (width <= 1026px) {

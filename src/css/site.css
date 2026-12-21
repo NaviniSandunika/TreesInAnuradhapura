@@ -348,3 +348,122 @@ article {
     padding-left: 16px;
   }
 }
+
+/* Share links in the sidebar footer: plain links, no third-party scripts. */
+.share-link {
+  margin-right: 6px;
+  color: #9fdf9f;
+}
+
+/*
+ * Pages that are not chapters (src/standalone.json): home, plant list and
+ * bibliography. Each has a heading, then its content on a dark panel.
+ */
+.page-heading {
+  margin: 20px 0;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.page-contents ul,
+.bibliography ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page-contents {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.page-contents-item {
+  display: inline-block;
+  margin: 4px 8px;
+}
+
+.page-contents-link,
+.home-link {
+  color: #9fdf9f;
+}
+
+.bibliography {
+  max-width: 900px;
+  margin: 0 auto 24px;
+  padding: 16px 24px;
+  background-color: var(--color-section);
+  scroll-margin-top: 90px;
+}
+
+.bibliography-heading {
+  margin-top: 8px;
+  font-size: 22px;
+}
+
+.bibliography-entry {
+  padding: 8px 0 8px 2em;
+  text-indent: -2em;
+  font-size: 16px;
+  line-height: 1.7;
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
+}
+
+.home {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  text-align: center;
+}
+
+.home-title {
+  font-size: 30px;
+  line-height: 1.5;
+}
+
+.home-tree {
+  max-width: 100%;
+  height: auto;
+}
+
+.home-author {
+  margin-top: 12px;
+  font-size: 22px;
+}
+
+.home-subtitle {
+  font-size: 20px;
+}
+
+.home-summary {
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+.home-book {
+  margin: 24px auto;
+  padding: 16px;
+  max-width: 420px;
+  background-color: var(--color-section);
+  border-radius: 4px;
+}
+
+.home-book img {
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+.home-start .btn {
+  margin: 4px;
+}
+
+@media only screen and (width <= 1026px) {
+  .page-heading,
+  .home {
+    margin-top: 84px;
+  }
+
+  .bibliography {
+    padding: 12px 16px;
+  }
+}

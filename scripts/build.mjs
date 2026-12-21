@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /**
- * Builds the chapter pages in contents/ from the sources in src/.
+ * Builds the pages in contents/ from the sources in src/.
  *
- *   src/layouts/chapter.html   page shell (head, body, grid)
+ *   src/layouts/page.html      page shell (head, body, grid) for every page
  *   src/partials/*.html        shared navigation and sidebar
- *   src/pages/<Name>.html      section markup for one chapter
- *   src/pages.json             per-page metadata and menu labels
+ *   src/pages/<Name>.html      main content of one page
+ *   src/pages.json             chapters: metadata and menu labels, in order
+ *   src/standalone.json        other pages (home, plant list, bibliography):
+ *                              metadata, extra styles and scripts
  *   src/site.json              interface strings
  *   src/css/site.css           stylesheet  -> contents/assets/site.css
  *   src/js/site.js             script      -> contents/assets/site.js
@@ -151,6 +153,13 @@ function chapterMenu(names, pages, current, chaptersLabel, buttonClass) {
   ].join('\n');
 }
 
+/** <link>/<script> lines for a page's own styles and scripts. */
+const styleLinks = (paths = []) =>
+  paths.map((href) => `\n    <link rel="stylesheet" href="${href}">`).join('');
+const scriptTags = (paths = []) =>
+  paths.map((src) => `\n    <script src="${src}"></script>`).join('');
+const headLines = (lines = []) => lines.map((line) => `\n    ${line}`).join('');
+
 function pageMenu(ids) {
   const items = ids
     .map((id, i) => `    <li data-menuanchor="${id}"><a href="#${id}">${i + 1}</a></li>`)
@@ -167,18 +176,57 @@ function pageMenu(ids) {
 }
 
 async function main() {
-  const [layout, navPartial, sidebarPartial, css, js, pagesJson, uiJson] = await Promise.all([
-    read('layouts/chapter.html'),
-    read('partials/nav.html'),
-    read('partials/sidebar.html'),
-    read('css/site.css'),
-    read('js/site.js'),
-    read('pages.json'),
-    read('site.json'),
-  ]);
+  const [layout, navPartial, sidebarPartial, css, js, pagesJson, uiJson, standaloneJson] =
+    await Promise.all([
+      read('layouts/page.html'),
+      read('partials/nav.html'),
+      read('partials/sidebar.html'),
+      read('css/site.css'),
+      read('js/site.js'),
+      read('pages.json'),
+      read('site.json'),
+      read('standalone.json'),
+    ]);
   const pages = JSON.parse(pagesJson);
   const ui = JSON.parse(uiJson);
   const names = Object.keys(pages);
+  const standalone = JSON.parse(standaloneJson);
+
+  /** Variables every page has: metadata, menus and share links. */
+  const common = (name, meta) => {
+    const url = `${ui.siteUrl}contents/${name}.html`;
+    return {
+      ui,
+      title: meta.title,
+      description: meta.description,
+      url,
+      image: ui.siteUrl + (meta.image ?? ui.shareImage),
+      keywords: meta.keywords,
+      author: meta.author,
+      shareUrl: encodeURIComponent(url),
+      shareText: encodeURIComponent(meta.title),
+      headExtra: headLines(meta.headExtra),
+      themeLink: meta.bootstrapTheme ? THEME_LINK : '',
+      styles: styleLinks(meta.styles),
+      scripts: scriptTags(meta.scripts),
+      chapterMenu: chapterMenu(names, pages, name, ui.chapters, 'btn btn-warning btn-xs active'),
+      chapterMenuSide: chapterMenu(
+        names,
+        pages,
+        name,
+        ui.chapters,
+        'btn btn-warning btn-lg active btn-block',
+      ),
+      pageMenu: '',
+      progress: '',
+    };
+  };
+
+  const render = async (name, vars) => {
+    vars.nav = fill(navPartial, vars, 'partials/nav.html');
+    vars.sidebar = fill(sidebarPartial, vars, 'partials/sidebar.html');
+    await writeFile(join(OUT, `${name}.html`), fill(layout, vars, `layouts/page.html (${name})`));
+  };
 
   await mkdir(join(OUT, 'assets'), { recursive: true });
   await writeFile(join(OUT, 'assets', 'site.css'), css);
@@ -192,48 +240,44 @@ async function main() {
     const body = reading ? reading.body : source;
 
     const vars = {
-      ui,
-      title: meta.title,
-      description: meta.description,
-      url: `${ui.siteUrl}contents/${name}.html`,
-      image: ui.siteUrl + (meta.image ?? ui.shareImage),
-      keywords: meta.keywords,
-      author: meta.author,
-      themeLink: meta.bootstrapTheme ? THEME_LINK : '',
-      chapterMenu: chapterMenu(names, pages, name, ui.chapters, 'btn btn-warning btn-xs active'),
-      chapterMenuSide: chapterMenu(
-        names,
-        pages,
-        name,
-        ui.chapters,
-        'btn btn-warning btn-lg active btn-block',
-      ),
+      ...common(name, meta),
+      ogType: 'article',
       pageMenu: reading ? '' : `\n          ${pageMenu(ids)}`,
-      sectionsClass: reading ? 'chapter-sections reading' : 'chapter-sections',
       progress: reading
         ? '\n    <div class="reading-progress" aria-hidden="true"><span class="reading-progress-bar"></span></div>'
         : '',
-      chapterEnd: reading
-        ? [
-            notesList(reading.notes, ui.notes, ui.backToText),
-            chapterNav(names, pages, name, ui),
-          ].join('\n')
-        : '',
-      sections: body,
+      content: [
+        `          <div class="${reading ? 'chapter-sections reading' : 'chapter-sections'}">`,
+        body.replace(/\n$/, ''),
+        `          </div>${
+          reading
+            ? '\n' +
+              [
+                notesList(reading.notes, ui.notes, ui.backToText),
+                chapterNav(names, pages, name, ui),
+              ].join('\n')
+            : ''
+        }`,
+      ].join('\n'),
     };
-    vars.nav = fill(navPartial, vars, 'partials/nav.html');
-    vars.sidebar = fill(sidebarPartial, vars, 'partials/sidebar.html');
-
-    const html = fill(layout, vars, `layouts/chapter.html (${name})`);
-    await writeFile(join(OUT, `${name}.html`), html);
+    await render(name, vars);
     const extra = reading ? `, reading mode, ${reading.notes.length} notes` : '';
     console.log(`built contents/${name}.html (${ids.length} sections${extra})`);
+  }
+
+  for (const [name, meta] of Object.entries(standalone)) {
+    const content = (await read(`pages/${name}.html`)).replace(/\n+$/, '');
+    await render(name, { ...common(name, meta), ogType: 'website', content });
+    console.log(`built contents/${name}.html`);
   }
 
   // Sitemap for search engines. It sits at the project root, so it covers
   // every page under /TreesInAnuradhapura/. No lastmod, to keep the build
   // deterministic.
   const sitemapPages = ['index', ...names, 'treeList', 'ashrithaGranthaNamawaliya'];
+  for (const page of Object.keys(standalone)) {
+    if (!sitemapPages.includes(page)) throw new Error(`sitemap: add ${page}`);
+  }
   const urls = sitemapPages
     .map((page) => `  <url><loc>${ui.siteUrl}contents/${page}.html</loc></url>`)
     .join('\n');

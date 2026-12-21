@@ -219,6 +219,9 @@ $(function() {
 
                 //initial default photo
                 imgObject = $('<img/>');
+                // thumbnails are all 254x254; giving the size up front lets them
+                // load lazily without the grid moving around
+                imgObject.attr({ width : 254, height : 254, loading : 'lazy', alt : item.title });
                 imgObject.attr('src', item.thumbnail[0]);
                 imgObject.attr('data-largesrc', item.large[0]);
 
@@ -804,15 +807,19 @@ $(function() {
         //     init : init,
         //     addItems : addItems
         // };
-        $grid.imagesLoaded( function() {
-
-            // save item´s size and offset
-            saveItemInfo( true );
-            // get window´s size
-            getWinSize();
-            // initialize some events
-            initEvents();
-
+        // Thumbnails load lazily and have a fixed size, so start right away
+        // instead of waiting for every image (lazy ones may never load).
+        // save item´s size and offset
+        saveItemInfo( true );
+        // get window´s size
+        getWinSize();
+        // initialize some events
+        initEvents();
+        // re-measure offsets once the rest of the page has loaded, if nothing is open
+        $window.on( 'load', function() {
+            if( current === -1 ) {
+                saveItemInfo( true );
+            }
         } );
 
     }

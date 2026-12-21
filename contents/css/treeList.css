@@ -24,3 +24,29 @@
 .elastislide-wrapper {
     background-color: #004D00;
 }
+
+/* Let the content set its own height, so the grid script can size the
+   expander to fit it (elastic_grid calcHeight reads scrollHeight). If the
+   content is taller than the expander, scroll inside it instead of clipping. */
+.og-expander-inner {
+    height: auto;
+    max-height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.og-fullimg,
+.og-details {
+    height: auto;
+}
+
+.og-fullimg img {
+    max-height: 70vh;
+}
+
+/* On narrow screens the image and details stack. */
+@media (max-width: 767px) {
+    .og-fullimg img {
+        max-height: 50vh;
+    }
+}

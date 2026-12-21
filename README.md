@@ -13,31 +13,33 @@ Public Link
 
 ## Publications
 
-Book : [වංසකථා ඇසුරින් හෙළිවන සමාජය සමඟ සම්බන්ධ වූ ශාක වර්ග පිළිබඳ විමර්ශනයක් : අනුරාධපුර යුගය ඇසුරින්](http://www.godage.com/book-details/history-civilization/8919-wansakatha-asurin-heliwana-samaajaya-samaga-sambandha-wu-shaka-warga-pilibanda-wimarshanayak-anurad.html)
+Book : වංසකථා ඇසුරින් හෙළිවන සමාජය සමඟ සම්බන්ධ වූ ශාක වර්ග පිළිබඳ විමර්ශනයක් : අනුරාධපුර යුගය ඇසුරින්
+(S. Godage & Brothers, Colombo, 2017; 151 pages; ISBN 9789553077233)
 
 In Libraries : [Main Library, Rajarata University of Sri Lanka](http://opac.rjt.ac.lk/cgi-bin/koha/opac-detail.pl?biblionumber=51277)
 
 ## Development
 
-The site is static and is served from the repository root by GitHub Pages. The
-chapter pages are generated from sources in `src/`; the committed output in
-`contents/` is what Pages serves, so run the build before committing.
+The site is static and is served from the repository root by GitHub Pages. All
+pages are generated from sources in `src/`; the committed output in `contents/`
+is what Pages serves, so run the build before committing.
 
 | Path                                 | Purpose                                            |
 | ------------------------------------ | -------------------------------------------------- |
-| `src/pages/*.html`                   | Section markup for each chapter (the thesis text)  |
+| `src/pages/*.html`                   | Content of each page (chapters: the thesis text)   |
 | `src/pages.json`                     | Per-chapter title, description, menu label         |
+| `src/standalone.json`                | Home, plant list and bibliography page settings    |
 | `src/site.json`                      | Interface strings (navigation, footer)             |
 | `src/layouts/`, `src/partials/`      | Page shell, navigation and sidebar templates       |
-| `src/css/site.css`, `src/js/site.js` | Styles and script for chapter pages                |
+| `src/css/site.css`, `src/js/site.js` | Styles and script for all pages                    |
 | `scripts/build.mjs`                  | Generates `contents/*.html` and `contents/assets/` |
 
 ```sh
 npm ci            # install the linters (Node 20 or newer)
-npm run build     # regenerate the chapter pages
+npm run build     # regenerate the pages
 npm run lint      # ESLint, Stylelint, html-validate, markdownlint, shellcheck, Prettier
 npm run check:build   # fails if committed pages differ from the sources
 ```
 
-Index, tree list and bibliography pages, and the vendored libraries under
-`contents/js` and `contents/css`, are still hand-written.
+The plant list's data (`contents/js/plant-list.js`) and the vendored grid
+libraries under `contents/js` and `contents/css` are edited by hand.

@@ -1,61 +1,8 @@
 /**
- * Chapter pages: keeps the section menu in step with scrolling, drives the
- * previous and next arrows, and closes chapter menus when clicking outside.
- *
- * Scroll-snapping and keyboard scrolling are plain CSS and browser behaviour.
+ * Shared page behaviour: the reading progress bar on chapters, the top bar
+ * that hides while scrolling down on small screens, and closing chapter
+ * menus when clicking outside them.
  */
-
-const sections = Array.from(document.querySelectorAll('.chapter-sections > .section'));
-const menu = document.getElementById('chapter-menu');
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-/** Marks the menu item for the given section id as the current one. */
-function setActive(id) {
-  if (!menu) return;
-  for (const item of menu.querySelectorAll('[data-menuanchor]')) {
-    const active = item.dataset.menuanchor === id;
-    item.classList.toggle('active', active);
-    if (active) {
-      item.setAttribute('aria-current', 'true');
-    } else {
-      item.removeAttribute('aria-current');
-    }
-  }
-}
-
-function activeId() {
-  return menu?.querySelector('li.active')?.dataset.menuanchor;
-}
-
-/** Scrolls to the section `step` places away from the current one. */
-function go(step) {
-  const index = sections.findIndex((section) => section.id === activeId());
-  const target = sections[Math.min(sections.length - 1, Math.max(0, index + step))];
-  target?.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
-}
-
-menu?.addEventListener('click', (event) => {
-  const link = event.target.closest('a[data-step]');
-  if (!link) return;
-  event.preventDefault();
-  go(Number(link.dataset.step));
-});
-
-if ('IntersectionObserver' in window && sections.length > 0) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting);
-      if (visible.length === 0) return;
-      const best = visible.reduce((a, b) => (b.intersectionRatio > a.intersectionRatio ? b : a));
-      setActive(best.target.id);
-    },
-    { threshold: [0.25, 0.5, 0.75] },
-  );
-  sections.forEach((section) => observer.observe(section));
-}
-
-setActive(location.hash ? location.hash.slice(1) : sections[0]?.id);
-window.addEventListener('hashchange', () => setActive(location.hash.slice(1)));
 
 /* Reading mode: a thin bar at the top shows how far through the chapter you are. */
 const progressBar = document.querySelector('.reading-progress-bar');
@@ -79,6 +26,32 @@ if (progressBar && chapter) {
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue);
   update();
+}
+
+/*
+ * Small screens: hide the top bar while scrolling down, so it does not cover
+ * the text, and show it again on any scroll up or near the top of the page.
+ */
+const navbar = document.querySelector('.navbar-fixed-top');
+const smallScreen = window.matchMedia('(width <= 1026px)');
+
+if (navbar) {
+  let lastY = window.scrollY;
+  const update = () => {
+    const y = window.scrollY;
+    const nearTop = y <= 100;
+    // Ignore small movements, so touch jitter does not make the bar flicker.
+    if (!nearTop && Math.abs(y - lastY) <= 8) return;
+    const menuOpen = navbar.querySelector('details[open]');
+    document.body.classList.toggle(
+      'nav-hidden',
+      smallScreen.matches && !menuOpen && !nearTop && y > lastY,
+    );
+    lastY = y;
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  // Keyboard users tabbing into the hidden bar bring it back.
+  navbar.addEventListener('focusin', () => document.body.classList.remove('nav-hidden'));
 }
 
 document.addEventListener('click', (event) => {

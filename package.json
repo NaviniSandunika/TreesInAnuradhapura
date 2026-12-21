@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check:build": "node scripts/build.mjs && git diff --exit-code -- contents",
+    "check:build": "node scripts/build.mjs && git diff --exit-code -- contents sitemap.xml",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:html && npm run lint:md && npm run lint:sh && npm run format:check",
     "lint:js": "eslint .",
     "lint:css": "stylelint \"src/**/*.css\"",

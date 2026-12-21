@@ -1,7 +1,7 @@
 {
   "Introduction": {
     "title": "අනුරාධපුර යුගය : හැඳින්වීම",
-    "description": "The bond between trees and human has been around for a long time. This site contatins a summary of a thesis dissertion which study about this bond in Anradhapura kingdom era.\nමානවයා හා ශාක අතර ඇති වූ මෙම බැඳීම ලංකා ඉතිහාසයේදී ද ඒ ආකාරයෙන් ම ක්‍රියාත්මක විය. එම සිදුවීම් දාමයේදී අනුරාධපුර යුගයේ මානව සමාජය සමඟ සම්බන්ධ වූ ශාක වර්ග පිළිබඳව අධ්‍යයනය කිරීම මෙම නිබන්ධනයේ අරමුණ විය.",
+    "description": "හැඳින්වීම: ආදි යුගයේ සිට මානවයා හා ශාක අතර ඇති වූ බැඳීම සහ අනුරාධපුර යුගයේ මානව සමාජය සමඟ සම්බන්ධ වූ ශාක වර්ග අධ්‍යයනය කිරීමේ අරමුණ.",
     "keywords": "History, Sri Lanka, Anuradhapura Kingdom, Trees",
     "author": "Navini Sandunika",
     "sections": 5,
@@ -10,7 +10,7 @@
   },
   "Trees": {
     "title": "අනුරාධපුර යුගය : ශාක වර්ග",
-    "description": "The bond between trees and human has been around for a long time. This site contatins a summary of a thesis dissertion which study about this bond in Anradhapura kingdom era.\nමානවයා හා ශාක අතර ඇති වූ මෙම බැඳීම ලංකා ඉතිහාසයේදී ද ඒ ආකාරයෙන් ම ක්‍රියාත්මක විය. එම සිදුවීම් දාමයේදී අනුරාධපුර යුගයේ මානව සමාජය සමඟ සම්බන්ධ වූ ශාක වර්ග පිළිබඳව අධ්‍යයනය කිරීම මෙම නිබන්ධනයේ අරමුණ විය.",
+    "description": "දෙවන පරිච්ජේදය: බෝධි වෘක්ෂය ඇතුළු, අනුරාධපුර යුගයේදී සමාජය සමඟ සම්බන්ධ වූ ශාක වර්ග, වංසකථා ඇසුරින්.",
     "keywords": "History, Sri Lanka, Anuradhapura Kingdom, Trees",
     "author": "Navini Sandunika",
     "sections": 31,
@@ -20,7 +20,7 @@
   },
   "Creepers": {
     "title": "අනුරාධපුර යුගය : වැල් වර්ග",
-    "description": "The bond between trees and human has been around for a long time. This site contatins a summary of a thesis dissertion which study about this bond in Anradhapura kingdom era.\nමානවයා හා ශාක අතර ඇති වූ මෙම බැඳීම ලංකා ඉතිහාසයේදී ද ඒ ආකාරයෙන් ම ක්‍රියාත්මක විය. එම සිදුවීම් දාමයේදී අනුරාධපුර යුගයේ මානව සමාජය සමඟ සම්බන්ධ වූ ශාක වර්ග පිළිබඳව අධ්‍යයනය කිරීම මෙම නිබන්ධනයේ අරමුණ විය.",
+    "description": "තෙවන පරිච්ජේදය: අනුරාධපුර යුගයේදී සමාජය සමඟ සම්බන්ධ වූ වැල් වර්ග, වංසකථා ඇසුරින්.",
     "keywords": "History, Sri Lanka, Anuradhapura Kingdom, Trees",
     "author": "Navini Sandunika",
     "sections": 9,
@@ -29,7 +29,7 @@
   },
   "Growingcorn": {
     "title": "අනුරාධපුර යුගය : කෘෂිකර්මය ට සම්බන්ධ ශාක",
-    "description": "The bond between trees and human has been around for a long time. This site contatins a summary of a thesis dissertion which study about this bond in Anradhapura kingdom era.\nමානවයා හා ශාක අතර ඇති වූ මෙම බැඳීම ලංකා ඉතිහාසයේදී ද ඒ ආකාරයෙන් ම ක්‍රියාත්මක විය. එම සිදුවීම් දාමයේදී අනුරාධපුර යුගයේ මානව සමාජය සමඟ සම්බන්ධ වූ ශාක වර්ග පිළිබඳව අධ්‍යයනය කිරීම මෙම නිබන්ධනයේ අරමුණ විය.",
+    "description": "හතරවන පරිච්ඡේදය: අනුරාධපුර යුගයේදී කෘෂිකර්මය සමඟ සම්බන්ධ වූ ශාක වර්ග සහ ඒවා ලංකාවේ ආර්ථිකය ශක්තිමත් කිරීමට උපකාරී වූ ආකාරය.",
     "keywords": "History, Sri Lanka, Anuradhapura Kingdom, Trees",
     "author": "Navini Sandunika",
     "sections": 16,
@@ -38,7 +38,7 @@
   },
   "Flowers": {
     "title": "අනුරාධපුර යුගය : මල් වර්ග - Flowers : Anradhapura Kingdom",
-    "description": "Flowers used in Anradhapura kingdom era. අනුරාධපුර යුගයේ මානව සමාජය සමඟ සම්බන්ධ වූ මල් වර්ග",
+    "description": "පස්වන පරිච්ඡේදය: අනුරාධපුර යුගයේදී අලංකාරය, ආගන්තුක සත්කාර සහ පුද පූජා සඳහා යොදාගත් මල් වර්ග, වංසකථා ඇසුරින්.",
     "keywords": "Flowers,",
     "author": "Navini Sandunika",
     "sections": 14,
@@ -47,7 +47,7 @@
   },
   "Gardens": {
     "title": "අනුරාධපුර යුගය : උද්‍යාන",
-    "description": "The bond between trees and human has been around for a long time. This site contatins a summary of a thesis dissertion which study about this bond in Anradhapura kingdom era.\nමානවයා හා ශාක අතර ඇති වූ මෙම බැඳීම ලංකා ඉතිහාසයේදී ද ඒ ආකාරයෙන් ම ක්‍රියාත්මක විය. එම සිදුවීම් දාමයේදී අනුරාධපුර යුගයේ මානව සමාජය සමඟ සම්බන්ධ වූ ශාක වර්ග පිළිබඳව අධ්‍යයනය කිරීම මෙම නිබන්ධනයේ අරමුණ විය.",
+    "description": "හයවන පරිච්ඡේදය: අනුරාධපුර යුගයේදී ශාක ඇසුරු කරගෙන ගොඩනැගුණු උද්‍යාන, වංසකථා ඇසුරින්.",
     "keywords": "History, Sri Lanka, Anuradhapura Kingdom, Trees",
     "author": "Navini Sandunika",
     "sections": 9,

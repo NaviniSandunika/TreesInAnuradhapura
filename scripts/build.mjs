@@ -195,6 +195,8 @@ async function main() {
       ui,
       title: meta.title,
       description: meta.description,
+      url: `${ui.siteUrl}contents/${name}.html`,
+      image: ui.siteUrl + (meta.image ?? ui.shareImage),
       keywords: meta.keywords,
       author: meta.author,
       themeLink: meta.bootstrapTheme ? THEME_LINK : '',
@@ -227,6 +229,19 @@ async function main() {
     const extra = reading ? `, reading mode, ${reading.notes.length} notes` : '';
     console.log(`built contents/${name}.html (${ids.length} sections${extra})`);
   }
+
+  // Sitemap for search engines. It sits at the project root, so it covers
+  // every page under /TreesInAnuradhapura/. No lastmod, to keep the build
+  // deterministic.
+  const sitemapPages = ['index', ...names, 'treeList', 'ashrithaGranthaNamawaliya'];
+  const urls = sitemapPages
+    .map((page) => `  <url><loc>${ui.siteUrl}contents/${page}.html</loc></url>`)
+    .join('\n');
+  await writeFile(
+    join(ROOT, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+  );
+  console.log(`built sitemap.xml (${sitemapPages.length} pages)`);
 }
 
 main().catch((error) => {

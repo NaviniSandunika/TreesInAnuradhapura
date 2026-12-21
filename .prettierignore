@@ -1,0 +1,7 @@
+node_modules/
+contents/
+src/pages/
+src/layouts/
+src/partials/
+package-lock.json
+/index.html

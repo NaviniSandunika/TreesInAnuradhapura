@@ -1,0 +1,172 @@
+/*
+ * Styles for the generated chapter pages (contents/assets/site.css).
+ * Replaces css/common.css and css/thesisChapter.css, which the legacy
+ * index, tree list and bibliography pages still use.
+ */
+
+:root {
+  --color-page: #004d00;
+  --color-section: #001a00;
+  --color-text: floralwhite;
+}
+
+html {
+  scroll-snap-type: y proximity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-page);
+  color: var(--color-text);
+}
+
+td,
+footer {
+  color: var(--color-text);
+}
+
+.table-hover > tbody > tr:hover {
+  background-color: var(--color-page);
+}
+
+/* Hidden until focused, so keyboard users can skip the navigation. */
+.skip-link {
+  position: absolute;
+  top: -3rem;
+  left: 0.5rem;
+  z-index: 1100;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--color-section);
+  color: var(--color-text);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* Each section fills the viewport and snaps into place when scrolled. */
+.chapter-sections .section {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  min-height: 100vh;
+  padding: 40px 0;
+  background-color: var(--color-section);
+  scroll-snap-align: start;
+}
+
+.chapter-sections .section > * {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Body text */
+.intro p,
+article {
+  text-align: justify;
+  text-indent: 50px;
+  padding-left: 55pt;
+  padding-right: 55pt;
+  color: var(--color-text);
+  text-shadow: rgb(255 255 255 / 1%) 0 0 1px;
+  text-rendering: geometricprecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.no-indent {
+  text-indent: 0;
+}
+
+.binomial-family {
+  text-transform: uppercase;
+}
+
+.binomial-name {
+  font-style: italic;
+}
+
+.home-background {
+  background-size: cover;
+}
+
+.pagination > li > a,
+.pagination > li > span {
+  font-size: 8pt;
+  padding: 6px;
+}
+
+/* Chapter menus are native <details> disclosures: no JavaScript needed to open them. */
+.chapter-menu {
+  position: relative;
+}
+
+.chapter-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.chapter-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.chapter-menu > ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  margin: 2px 0 0;
+  padding: 4px 0;
+  list-style: none;
+  background-color: var(--color-section);
+  border: 1px solid #000;
+  border-radius: 4px;
+}
+
+.chapter-menu > ul > li > a {
+  display: block;
+  padding: 4px 16px;
+  color: var(--color-text);
+}
+
+.chapter-menu > ul > li > a:hover,
+.chapter-menu > ul > li > a:focus,
+.chapter-menu > ul > li > a[aria-current='page'] {
+  background-color: var(--color-page);
+  text-decoration: none;
+}
+
+/* The top bar only shows on small screens, where the sidebar is hidden. */
+.navbar {
+  display: none;
+}
+
+@media only screen and (width <= 1026px) {
+  .col-xs-1 {
+    display: none;
+  }
+
+  .col-sm-10,
+  .col-sm-12,
+  .col-xs-10,
+  .col-xs-12 {
+    font-size: 80%;
+    text-rendering: optimizelegibility;
+  }
+
+  .navbar {
+    display: block;
+  }
+
+  hr {
+    display: none;
+  }
+}

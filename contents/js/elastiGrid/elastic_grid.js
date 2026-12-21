@@ -553,6 +553,14 @@ $(function() {
                 if( support ) {
                     this.setTransition();
                 }
+
+                // re-fit the height whenever the content changes size (late images, fonts, carousel)
+                if( window.ResizeObserver ) {
+                    var self = this;
+                    this.ro = new ResizeObserver( function() { self.refit(); } );
+                    this.ro.observe( this.$details[0] );
+                    this.ro.observe( this.$fullimage[0] );
+                }
             },
             update : function( $item ) {
 
@@ -632,7 +640,7 @@ $(function() {
                         }
                         // ObjUl.addClass("og-grid-small");
                         ObjUl.addClass("elastislide-list");
-                        ObjUl.elastislide();
+                        ObjUl.elastislide({ onReady : function() { self.refit(); } });
                         var carousel = $('<div class="elastislide-wrapper elastislide-horizontal"></div>');
                         carousel.append(ObjUl).find('.related_photo').bind('click', function(){
                             carousel.find('.selected').removeClass('selected');
@@ -642,6 +650,7 @@ $(function() {
                             $('<img/>').load(function(){
                                 self.$fullimage.find('img').fadeOut(500, function(){
                                     $(this).fadeIn(500).attr('src', $largePhoto);
+                                    setTimeout(function(){ self.refit(); }, 50);
                                 })
                             }).attr('src', $largePhoto);
                         });
@@ -663,13 +672,16 @@ $(function() {
                                 self.$fullimage.find( 'img' ).remove();
                                 self.$largeImg = $img.fadeIn( 350 );
                                 self.$fullimage.append( self.$largeImg );
+                                self.refit();
                             }
                         } ).attr( 'src', eldata.large[0] );
                     }
+                    self.refit();
 
                 }
             },
             open : function() {
+                this.isOpen = true;
 
                 setTimeout( $.proxy( function() {
                     // set the height for the preview and the item
@@ -680,6 +692,10 @@ $(function() {
 
             },
             close : function() {
+                this.isOpen = false;
+                if( this.ro ) {
+                    this.ro.disconnect();
+                }
 
                 var self = this,
                     onEndFn = function() {
@@ -711,20 +727,37 @@ $(function() {
             },
             calcHeight : function() {
 
-                var heightPreview = winsize.height - this.$item.data( 'height' ) - marginExpanded,
-                    itemHeight = winsize.height;
+                // Fill the window below the item (at least minHeight), but never
+                // more than the content needs. Content up to 50px taller than that
+                // still fits without scrolling, to avoid a scrollbar for a few pixels.
+                var heightPreview = Math.max( winsize.height - this.$item.data( 'height' ) - marginExpanded, settings.minHeight ),
+                    contentHeight = this.contentHeight();
 
-                //console.log(heightPreview);
-                if( heightPreview < settings.minHeight ) {
-                    heightPreview = settings.minHeight;
-                    itemHeight = settings.minHeight + this.$item.data( 'height' ) + marginExpanded;
+                if( contentHeight > 0 && contentHeight < heightPreview + 50 ) {
+                    heightPreview = contentHeight;
                 }
-                //console.log(heightPreview);
-                //console.log(this.$item.data( 'height' ));
+                // scroll only when the content really is taller; otherwise a
+                // sub-pixel overflow shows a scrollbar, which re-wraps the text
+                this.$previewInner[0].style.overflowY = contentHeight > heightPreview ? 'auto' : 'hidden';
 
                 this.height = heightPreview;
-                this.itemHeight = itemHeight;
+                this.itemHeight = heightPreview + this.$item.data( 'height' ) + marginExpanded;
 
+            },
+            // Height of the preview content, measured without a scrollbar.
+            contentHeight : function() {
+                var inner = this.$previewInner[0],
+                    overflow = inner.style.overflowY;
+                inner.style.overflowY = 'hidden';
+                var height = inner.scrollHeight;
+                inner.style.overflowY = overflow;
+                return height;
+            },
+            // Recalculate the height after content (images, carousel) has loaded.
+            refit : function() {
+                if( this.isOpen ) {
+                    this.setHeights();
+                }
             },
             setHeights : function() {
 

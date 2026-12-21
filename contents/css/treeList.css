@@ -25,21 +25,27 @@
     background-color: #004D00;
 }
 
-/* On narrow screens the image and details stack, so their content can be
-   taller than the expander. Let the panel scroll instead of clipping it. */
+/* Let the content set its own height, so the grid script can size the
+   expander to fit it (elastic_grid calcHeight reads scrollHeight). If the
+   content is taller than the expander, scroll inside it instead of clipping. */
+.og-expander-inner {
+    height: auto;
+    max-height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.og-fullimg,
+.og-details {
+    height: auto;
+}
+
+.og-fullimg img {
+    max-height: 70vh;
+}
+
+/* On narrow screens the image and details stack. */
 @media (max-width: 767px) {
-    .og-expander-inner {
-        height: 100%;
-        overflow-y: auto;
-        box-sizing: border-box;
-    }
-
-    .og-fullimg,
-    .og-details {
-        height: auto;
-        overflow: visible;
-    }
-
     .og-fullimg img {
         max-height: 50vh;
     }

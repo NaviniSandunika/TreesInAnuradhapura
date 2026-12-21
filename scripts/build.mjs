@@ -102,7 +102,7 @@ export function readingMode(body, name) {
   return { body: text, notes };
 }
 
-function notesList(notes, heading, backLabel) {
+function notesList(notes, heading, backLabel, openLabel) {
   if (notes.length === 0) return '';
   const items = notes
     .map(
@@ -111,7 +111,7 @@ function notesList(notes, heading, backLabel) {
     )
     .join('\n');
   return [
-    '<section class="chapter-notes" aria-labelledby="notes-heading">',
+    `<section class="chapter-notes" aria-labelledby="notes-heading" data-open-label="${openLabel}">`,
     `  <h2 id="notes-heading">${heading}</h2>`,
     '  <ul>',
     items,
@@ -231,7 +231,7 @@ async function main() {
         '          <div class="chapter-sections reading">',
         body.replace(/\n$/, ''),
         '          </div>',
-        notesList(notes, ui.notes, ui.backToText),
+        notesList(notes, ui.notes, ui.backToText, ui.openNote),
         chapterNav(names, pages, name, ui),
       ]
         .filter(Boolean)

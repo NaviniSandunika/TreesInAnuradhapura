@@ -8,7 +8,7 @@
     <meta name="description" content="{{description}}">
     <title>{{title}}</title>
     <link rel="canonical" href="{{url}}">
-    <meta property="og:type" content="article">
+    <meta property="og:type" content="{{ogType}}">
     <meta property="og:site_name" content="{{ui.siteName}}">
     <meta property="og:locale" content="si_LK">
     <meta property="og:title" content="{{title}}">
@@ -17,7 +17,7 @@
     <meta property="og:image" content="{{image}}">
     <meta property="og:image:width" content="720">
     <meta property="og:image:height" content="378">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary_large_image">{{headExtra}}
     <link rel="icon" type="image/png" href="images/Pixelkit-Flat-Jewels-Tree.ico" sizes="16x16">
     <link
       rel="stylesheet"
@@ -25,24 +25,12 @@
       integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u"
       crossorigin="anonymous"
    >
-{{themeLink}}
+{{themeLink}}{{styles}}
     <link rel="stylesheet" href="assets/site.css">
     <script type="module" src="assets/site.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#content">{{ui.skip}}</a>{{progress}}
-    <div id="fb-root"></div>
-    <script>
-      (function (d, s, id) {
-        var js,
-          fjs = d.getElementsByTagName(s)[0];
-        if (d.getElementById(id)) return;
-        js = d.createElement(s);
-        js.id = id;
-        js.src = "https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.8";
-        fjs.parentNode.insertBefore(js, fjs);
-      })(document, "script", "facebook-jssdk");
-    </script>
 
     <div class="container-fluid">
       {{nav}}
@@ -51,11 +39,9 @@
           {{sidebar}}
         </div>
         <main id="content" class="col-lg-9 col-sm-12 col-xs-12">
-          <div class="{{sectionsClass}}">
-{{sections}}
-          </div>{{chapterEnd}}
+{{content}}
         </main>
       </div>
-    </div>
+    </div>{{scripts}}
   </body>
 </html>

@@ -1,0 +1,31 @@
+{
+  "index": {
+    "title": "අනුරාධපුර යුගයේ ශාක - Trees in Anuradhapura Kingdom",
+    "description": "අනුරාධපුර යුගයේ මානව සමාජය සමඟ සම්බන්ධ වූ ශාක, වැල්, මල්, කෘෂිකාර්මික ශාක සහ උද්‍යාන පිළිබඳ නිබන්ධනයක සාරාංශය. Trees in the Anuradhapura Kingdom.",
+    "keywords": "Anuradhapura,අනුරාධපුර,trees,Wansakatha,shaka,wimarshanaya,ශාක,gas,research,Anuradhapura Kingdom,Sri Lanka",
+    "author": "Navini Sandunika, I. K. Nawini Sandunika Buddhadasa",
+    "headExtra": ["<meta name=\"wot-verification\" content=\"f53b60cbdfafbfe58e58\">"]
+  },
+  "treeList": {
+    "title": "අනුරාධපුර යුගය : සියලුම ශාක",
+    "description": "සියලුම ශාක: අනුරාධපුර යුගය සමඟ සම්බන්ධ ශාක 70ක ඡායාරූප, විද්‍යාත්මක නාම, කුල සහ සිංහල, ද්‍රවිඩ, හින්දි, ඉංග්‍රීසි නාම.",
+    "keywords": "History, Sri Lanka, Anuradhapura Kingdom, Trees",
+    "author": "Navini Sandunika",
+    "styles": ["css/elastiGrid/elastic_grid.min.css", "css/treeList.css"],
+    "headExtra": ["<script src=\"js/elastiGrid/modernizr.custom.js\"></script>"],
+    "scripts": [
+      "js/min/jquery-1.11.3.min.js",
+      "js/elastiGrid/jquery.elastislide.js",
+      "js/elastiGrid/elastic_grid.min.js",
+      "js/elastiGrid/classie.js",
+      "js/elastiGrid/jquery.hoverdir.js",
+      "js/plant-list.js"
+    ]
+  },
+  "ashrithaGranthaNamawaliya": {
+    "title": "අනුරාධපුර යුගය : ආශ්‍රිත ග්‍රන්ථ නාමාවලිය",
+    "description": "ආශ්‍රිත ග්‍රන්ථ නාමාවලිය: අනුරාධපුර යුගයේ ශාක පිළිබඳ මෙම නිබන්ධනය සඳහා භාවිත කළ මූලාශ්‍ර ග්‍රන්ථ.",
+    "keywords": "History, Sri Lanka, Anuradhapura Kingdom, Trees",
+    "author": "Navini Sandunika"
+  }
+}

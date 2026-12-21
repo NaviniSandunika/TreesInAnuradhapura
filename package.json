@@ -13,7 +13,7 @@
     "lint": "npm run lint:js && npm run lint:css && npm run lint:html && npm run lint:md && npm run lint:sh && npm run format:check",
     "lint:js": "eslint .",
     "lint:css": "stylelint \"src/**/*.css\"",
-    "lint:html": "html-validate \"contents/Introduction.html\" \"contents/Trees.html\" \"contents/Creepers.html\" \"contents/Growingcorn.html\" \"contents/Flowers.html\" \"contents/Gardens.html\"",
+    "lint:html": "html-validate \"contents/Introduction.html\" \"contents/Trees.html\" \"contents/Creepers.html\" \"contents/Growingcorn.html\" \"contents/Flowers.html\" \"contents/Gardens.html\" \"contents/index.html\" \"contents/treeList.html\" \"contents/ashrithaGranthaNamawaliya.html\"",
     "lint:md": "markdownlint-cli2 \"*.md\"",
     "lint:sh": "shellcheck scripts/*.sh",
     "format": "prettier --write .",
